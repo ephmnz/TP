@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="Ephraim Manzano - Information Technology Student Portfolio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ephraim Manzano | IT Professional</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --white: #ffffff;
+      --ink: #1a1a18;
+      --ink-soft: #4a4a46;
+      --ink-mute: #9a9a94;
+      --accent: #2d5be3;
+      --accent-light: #eef1fd;
+      --rule: #e4e3de;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ───────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247,246,243,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--ink-mute);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── HERO ──────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 0 5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-index {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s 0.1s ease forwards;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: rise 0.9s 0.25s ease forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-soft);
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: rise 0.9s 0.4s ease forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 0.9s 0.55s ease forwards;
+    }
+    .btn-solid {
+      background: var(--ink);
+      color: #fff;
+      padding: 0.75rem 1.8rem;
+      font-size: 0.82rem;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.75rem 1.8rem;
+      font-size: 0.82rem;
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .btn-outline:hover { border-color: var(--ink); color: var(--ink); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: rise 0.9s 0.7s ease forwards;
+    }
+    .hero-role-pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+    }
+    .hero-stat { text-align: right; }
+    .hero-stat .num {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+      display: block;
+    }
+    .hero-stat .lbl {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SECTION BASE ──────────────────── */
+    section { padding: 6rem 0; border-bottom: 1px solid var(--rule); }
+    .sec-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .sec-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ─────────────────────────── */
+    .about-highlight {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 1.4rem;
+    }
+    .about-body {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+    }
+    .fact-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    /* ── STACK ─────────────────────────── */
+    #stack { background: var(--white); }
+    .stack-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .stack-row:first-child { border-top: 1px solid var(--rule); }
+    .stack-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      width: 110px;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+    .stack-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .stack-chip {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 0.3rem 0.85rem;
+      border-radius: 2px;
+      transition: all 0.15s;
+      cursor: default;
+    }
+    .stack-chip:hover {
+      background: var(--accent-light);
+      border-color: #c5d0f8;
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ──────────────────────── */
+    .project-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+      transition: all 0.2s;
+      border-radius: 4px;
+    }
+    .project-row:first-of-type { border-top: 1px solid var(--rule); }
+    .project-row:hover {
+      background: var(--white);
+      margin: 0 -1.2rem;
+      padding: 2rem 1.2rem;
+      border-color: transparent;
+    }
+    .proj-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      padding-top: 0.2rem;
+    }
+    .proj-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.35rem; }
+    .proj-desc { font-size: 0.87rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 0.7rem; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .proj-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-mute);
+    }
+    .proj-tag::before { content: '#'; }
+    .proj-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-top: 0.2rem;
+      transition: opacity 0.2s;
+    }
+    .proj-link:hover { opacity: 0.65; color: var(--accent); }
+
+    /* ── CERTS ─────────────────────────── */
+    #certs { background: var(--white); }
+    .cert-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 1.3rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+    .cert-row:first-of-type { border-top: 1px solid var(--rule); }
+    .cert-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .cert-org { font-size: 0.78rem; color: var(--ink-mute); }
+    .cert-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── AFFILIATIONS ──────────────────── */
+    .affil-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .affil-cell {
+      background: var(--bg);
+      padding: 1.8rem;
+      transition: background 0.2s;
+    }
+    .affil-cell:hover { background: var(--white); }
+    .affil-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .affil-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      margin-bottom: 0.25rem;
+    }
+    .affil-period { font-size: 0.77rem; color: var(--ink-mute); }
+
+    /* ── CONTACT ───────────────────────── */
+    #contact { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .contact-intro {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .contact-link-row:first-child { border-top: 1px solid var(--rule); }
+    .contact-link-row:hover { color: var(--accent); }
+    .contact-link-icon {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      width: 24px;
+    }
+    .form-field { margin-bottom: 1rem; }
+    .form-label-custom {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      border-radius: 2px;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-input::placeholder { color: var(--ink-mute); }
+    textarea.form-input { min-height: 120px; }
+    .send-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .send-btn:hover { background: var(--accent); }
+    .form-msg {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* ── FOOTER ────────────────────────── */
+    footer {
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+    }
+
+    /* ── REVEAL ────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── ANIMATION ─────────────────────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-row { grid-template-columns: 36px 1fr; }
+      .proj-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Ephraim Manzano</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certs</a>
+    <a href="#affiliations">Affiliations</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="row align-items-end">
+      <div class="col-lg-8">
+        <div class="hero-index">EM · Information Technology · Manila, PH</div>
+        <h1 class="hero-name">
+          Ephraim<br><em>Manzano</em>
+        </h1>
+        <p class="hero-tagline">
+          Solving real-world problems through thoughtful technology — one system at a time.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-solid">View Projects</a>
+          <a href="#contact" class="btn-outline">Get In Touch</a>
+        </div>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block">
+        <div class="hero-right">
+          <div class="hero-role-pill">Information Technology</div>
+          <div class="hero-stat">
+            <span class="num" id="stat-projects">0</span>
+            <span class="lbl">Projects Completed</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num" id="stat-certs">0</span>
+            <span class="lbl">Certifications</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-5 mb-lg-0 reveal">
+        <div class="sec-num">01</div>
+        <h2 class="sec-title">About<br>Me</h2>
+      </div>
+      <div class="col-lg-7 offset-lg-1 reveal">
+        <p class="about-highlight">
+          I'm Ephraim Manzano, an Information Technology student with a passion for building systems that work — and work well.
+        </p>
+        <p class="about-body mb-4">
+          Currently pursuing my BS in Information Technology, I am focused on understanding how technology shapes organizations and communities. My dream is to grow into a well-rounded IT professional — bridging the gap between people, processes, and technology to deliver meaningful, lasting solutions.
+        </p>
+        <p class="about-body mb-5">
+          Outside of coursework, I enjoy exploring new tools, attending tech webinars, and collaborating with like-minded peers. I believe that great technology is built through curiosity, discipline, and genuine care for the people it serves.
+        </p>
+        <div>
+          <div class="fact-row">
+            <span class="fact-label">Location</span>
+            <span>Manila, Philippines</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Dream Role</span>
+            <span>IT Professional / Systems Analyst</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Education</span>
+            <span>BS Information Technology (In Progress)</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Status</span>
+            <span>Open to Internships &amp; Collaborations</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Languages</span>
+            <span>Filipino, English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-5 mb-lg-0 reveal">
+        <div class="sec-num">02</div>
+        <h2 class="sec-title">Tech<br>Stack</h2>
+      </div>
+      <div class="col-lg-7 offset-lg-1 reveal">
+        <div class="stack-row">
+          <span class="stack-cat">Frontend</span>
+          <div class="stack-items">
+            <span class="stack-chip">HTML5</span>
+            <span class="stack-chip">CSS3</span>
+            <span class="stack-chip">JavaScript</span>
+            <span class="stack-chip">Bootstrap</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="stack-cat">Backend</span>
+          <div class="stack-items">
+            <span class="stack-chip">Html</span>
+            <span class="stack-chip">c#</span>
+            <span class="stack-chip">Java</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="stack-cat">Database</span>
+          <div class="stack-items">
+            <span class="stack-chip">MySQL</span>
+            <span class="stack-chip">SQLite</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="stack-cat">Tools</span>
+          <div class="stack-items">
+            <span class="stack-chip">Git &amp; GitHub</span>
+            <span class="stack-chip">VS Code</span>
+            <span class="stack-chip">Figma</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="stack-cat">Concepts</span>
+          <div class="stack-items">
+            <span class="stack-chip">OOP</span>
+            <span class="stack-chip">Database Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-5 mb-lg-0 reveal">
+        <div class="sec-num">02</div>
+        <h2 class="sec-title">Featured<br>Projects</h2>
+      </div>
+      <div class="col-lg-7 offset-lg-1 reveal">
+
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-5 mb-lg-0 reveal">
+        <div class="sec-num">02</div>
+        <h2 class="sec-title">Webinars &amp;<br>Certifications</h2>
+      </div>
+      <div class="col-lg-7 offset-lg-1 reveal">
+
+
+        <div class="cert-row">
+          <div>
+            <div class="cert-title">Digital Literacy Program</div>
+            <div class="cert-org">Webinar  · 2023</div>
+          </div>
+          <span class="cert-type">Certification</span>
+        </div>
+
+        <div class="cert-row">
+          <div>
+            <div class="cert-title">Introduction to Cloud Computing</div>
+            <div class="cert-org">AWS Educate · 2024</div>
+          </div>
+          <span class="cert-type">Training</span>
+        </div>
+
+        <div class="cert-row">
+          <div>
+            <div class="cert-title">Web Development Fundamentals Seminar</div>
+            <div class="cert-org">University IT Department · 2023</div>
+          </div>
+          <span class="cert-type">Webinar</span>
+        </div>
+
+        <div class="cert-row">
+          <div>
+            <div class="cert-title">Data Privacy Act Awareness Forum</div>
+            <div class="cert-org">National Privacy Commission PH · 2023</div>
+          </div>
+          <span class="cert-type">Webinar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATIONS -->
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="row mb-4 reveal">
+      <div class="col">
+        <div class="sec-num">06</div>
+        <h2 class="sec-title">Get In Touch</h2>
+      </div>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <p class="contact-intro">
+          I'm open to internship opportunities, project collaborations, and tech conversations. Feel free to reach out through any channel below — I'd love to connect.
+        </p>
+        <a href="mailto:ephraim.manzano@email.com" class="contact-link-row">
+          <span class="contact-link-icon">✉</span>
+          manzanoenzo@email.com
+        </a>
+        <a href="https://www.linkedin.com/in/ephraim-joseph-manzano-70683b3bb?utm_source=share_via&utm_content=profile&utm_medium=member_android
+" target="_blank" class="contact-link-row">
+          <span class="contact-link-icon">in</span>
+          linkedin.com/in/ephraimManzano
+        </a>
+        <a href="https://github.com/ephraimManzano" target="_blank" class="contact-link-row">
+          <span class="contact-link-icon">gh</span>
+          github.com/ephraimManzano
+        </a>
+        <a href="https://www.facebook.com/share/1DGFhYNHh9/" target="_blank" class="contact-link-row">
+          <span class="contact-link-icon">fb</span>
+          facebook.com/ephraimManzano
+        </a>
+      </div>
+      <div>
+        <div class="form-field">
+          <label class="form-label-custom">NAME</label>
+          <input type="text" class="form-input" id="f-name" placeholder="Your full name" />
+        </div>
+        <div class="form-field">
+          <label class="form-label-custom">EMAIL</label>
+          <input type="email" class="form-input" id="f-email" placeholder="your@email.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label-custom">MESSAGE</label>
+          <textarea class="form-input" id="f-msg" placeholder="What's on your mind?"></textarea>
+        </div>
+        <button class="send-btn" onclick="handleSend()">Send Message</button>
+        <div id="form-msg" class="form-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="container">
+  <p>© <span id="yr"></span> Ephraim Manzano · All Rights Reserved</p>
+  <p>Built with HTML · Bootstrap · JavaScript · Hosted on GitHub Pages</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Footer year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Hero count-up on load
+  function countTo(el, target) {
+    let n = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const t = setInterval(() => {
+      n = Math.min(n + step, target);
+      el.textContent = n + '+';
+      if (n >= target) clearInterval(t);
+    }, 35);
+  }
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      countTo(document.getElementById('stat-projects'), 5);
+      countTo(document.getElementById('stat-certs'), 8);
+    }, 900);
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Active nav highlight
+  const secs = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // Contact form
+  function handleSend() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    const fb = document.getElementById('form-msg');
+    if (!name || !email || !msg) {
+      fb.style.color = '#e53e3e';
+      fb.textContent = 'Please fill in all fields before sending.';
+      fb.style.display = 'block';
+      return;
+    }
+    fb.style.color = 'var(--accent)';
+    fb.textContent = 'Message sent — I\'ll get back to you soon.';
+    fb.style.display = 'block';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-msg').value = '';
+  }
+</script>
+</body>
+</html>
